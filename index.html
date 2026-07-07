@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swift Threads — System Flow | FU2H1ON</title>
+<meta name="description" content="An end-to-end system flow storyboard for Swift Threads — architecture, order flow, platform modules, and roadmap, mapped node by node by FU2H1ON.">
+<meta name="theme-color" content="#0a0712">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+CjxyZWN0IHdpZHRoPSc2NCcgaGVpZ2h0PSc2NCcgcng9JzE0JyBmaWxsPScjMGEwNzEyJy8+CjxjaXJjbGUgY3g9JzMyJyBjeT0nMzInIHI9JzIyJyBmaWxsPSdub25lJyBzdHJva2U9JyNhNDZmZmYnIHN0cm9rZS13aWR0aD0nMicgb3BhY2l0eT0nMC45Jy8+CjxjaXJjbGUgY3g9JzMyJyBjeT0nMzInIHI9JzUnIGZpbGw9JyNhNDZmZmYnLz4KPC9zdmc+Cg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topnav" id="topnav">
+  <div class="topnav__progress" id="scrollProgress"></div>
+  <div class="topnav__inner">
+    <a href="#hero" class="topnav__mark">
+      <span class="topnav__ring" aria-hidden="true"></span>
+      FU2H1ON
+    </a>
+
+    <nav class="topnav__links" id="navLinks" aria-label="Section navigation">
+      <a href="#overview" class="navlink" data-section="overview"><span class="navlink__num">01</span>Overview</a>
+      <a href="#architecture" class="navlink" data-section="architecture"><span class="navlink__num">02</span>Architecture</a>
+      <a href="#flow" class="navlink" data-section="flow"><span class="navlink__num">03</span>Flow</a>
+      <a href="#modules" class="navlink" data-section="modules"><span class="navlink__num">04</span>Modules</a>
+      <a href="#difference" class="navlink" data-section="difference"><span class="navlink__num">05</span>Difference</a>
+      <a href="#roadmap" class="navlink" data-section="roadmap"><span class="navlink__num">06</span>Roadmap</a>
+    </nav>
+
+    <button class="topnav__toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero" aria-label="Cover">
+    <div class="hero__watermark" aria-hidden="true"></div>
+    <div class="hero__ring hero__ring--outer" aria-hidden="true"></div>
+    <div class="hero__ring hero__ring--inner" aria-hidden="true"></div>
+
+    <div class="hero__content">
+      <p class="eyebrow">A FU2H1ON SYSTEM DOCUMENT</p>
+
+      <h1 class="hero__title">
+        <span class="hero__title-main">SWIFT THREADS</span>
+        <span class="hero__title-reflection" aria-hidden="true">SWIFT THREADS</span>
+      </h1>
+
+      <p class="hero__line">CUSTOMER <span class="dot">·</span> DRIVER <span class="dot">·</span> ONE SYSTEM</p>
+
+      <p class="hero__subtitle">Two sides of every delivery, engineered to move as a single continuous flow — mapped end&#8209;to&#8209;end below.</p>
+
+      <p class="hero__byline">Coded by <strong>FU2H1ON</strong> — Bokgabo Mohlala &amp; Tshiamo Mosetlha</p>
+
+      <div class="hero__meta" role="list">
+        <span class="hero__meta-item" role="listitem"><span class="mono-tag">Type</span>System Flow Storyboard</span>
+        <span class="hero__meta-item" role="listitem"><span class="mono-tag">Stack</span>Python · FastAPI · PostgreSQL · Firebase</span>
+        <span class="hero__meta-item" role="listitem"><span class="mono-tag">Status</span>Phase 01 — Core Build</span>
+        <span class="hero__meta-item" role="listitem"><span class="mono-tag">Source</span>Fusion Project Overview, June 2026</span>
+      </div>
+    </div>
+
+    <a href="#overview" class="hero__scroll" aria-label="Scroll to overview">
+      <span>Scroll</span>
+      <svg width="14" height="20" viewBox="0 0 14 20" fill="none" aria-hidden="true"><path d="M7 1v16M1 11l6 6 6-6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </section>
+
+  <!-- ============ 01 OVERVIEW ============ -->
+  <section class="section" id="overview" aria-labelledby="overview-title">
+    <div class="section__head" data-reveal>
+      <p class="eyebrow">01 / Overview</p>
+      <h2 id="overview-title">What Swift Threads is</h2>
+    </div>
+
+    <div class="overview__grid">
+      <div class="overview__narrative" data-reveal>
+        <p>Swift Threads is a <strong>delivery app</strong> — it connects a customer who needs something delivered with a driver who can deliver it. The feel is close to Uber, but the system underneath is purpose-built for Swift Threads: its own matching logic, its own rating system, its own earnings model.</p>
+
+        <div class="callout" data-reveal>
+          <span class="callout__label">Scope note</span>
+          <p>This build is the <strong>delivery platform on its own</strong>. It does not yet include live integration with individual shops — that arrives later as a separate expansion, once this core is stable. Wherever a feature below depends on that future integration, it's marked <span class="tag tag--phase3-inline">Phase 3</span>.</p>
+        </div>
+
+        <ul class="goal-list">
+          <li data-reveal><span class="goal-list__num">01</span><div><strong>A reliable delivery experience.</strong> Request a delivery, track it in real time — the same trust you'd expect from any modern delivery app.</div></li>
+          <li data-reveal><span class="goal-list__num">02</span><div><strong>A fair system for drivers.</strong> Clear job requests, built-in navigation, transparent earnings.</div></li>
+          <li data-reveal><span class="goal-list__num">03</span><div><strong>A foundation for growth.</strong> Built so future features — like direct store integration — slot in without starting over.</div></li>
+          <li data-reveal><span class="goal-list__num">04</span><div><strong>Clarity everywhere.</strong> Clear pricing, clear tracking, a clear rating system on every side.</div></li>
+        </ul>
+      </div>
+
+      <aside class="overview__stats" data-reveal>
+        <div class="stat-card">
+          <span class="stat-card__label">Delivery model</span>
+          <span class="stat-card__value">Two-sided marketplace</span>
+          <span class="stat-card__sub">Customer ↔ Driver, Uber-style</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__label">Current phase</span>
+          <span class="stat-card__value">Phase 1 of 3</span>
+          <span class="stat-card__sub">Core delivery build</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__label">Prepared by</span>
+          <span class="stat-card__value">Fusion</span>
+          <span class="stat-card__sub">Bokgabo Mohlala &amp; Tshiamo Mosetlha</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ 02 ARCHITECTURE ============ -->
+  <section class="section" id="architecture" aria-labelledby="architecture-title">
+    <div class="section__head" data-reveal>
+      <p class="eyebrow">02 / Architecture</p>
+      <h2 id="architecture-title">How the stack is laid out</h2>
+      <p class="section__intro">Four layers, one flow of information: requests come in from the client apps, pass through a single engine, and land in the services that give the app its "live" feel.</p>
+    </div>
+
+    <div class="arch-wrap" data-reveal>
+      <div class="arch-diagram">
+
+        <div class="arch-layer">
+          <span class="arch-layer__label">Client layer</span>
+          <div class="arch-boxes arch-boxes--client">
+            <div class="arch-box">Customer App</div>
+            <div class="arch-box">Driver App</div>
+            <div class="arch-box">Admin Panel</div>
+            <div class="arch-box arch-box--ghost">Shop / Seller App<span class="tag tag--phase3-sm">Phase 3</span></div>
+          </div>
+        </div>
+
+        <div class="arch-connector" aria-hidden="true"></div>
+
+        <div class="arch-layer">
+          <span class="arch-layer__label">API layer</span>
+          <div class="arch-boxes arch-boxes--single">
+            <div class="arch-box arch-box--core">
+              <strong>Python + FastAPI</strong>
+              <span>The engine room — every request runs through here: placing an order, assigning a driver, processing a payment.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-connector arch-connector--fan" aria-hidden="true"></div>
+
+        <div class="arch-layer">
+          <span class="arch-layer__label">Data &amp; services layer</span>
+          <div class="arch-boxes arch-boxes--grid">
+            <div class="arch-box">
+              <strong>PostgreSQL</strong>
+              <span>Secure, organised storage for orders, drivers and customers. No direct client access, by design.</span>
+            </div>
+            <div class="arch-box">
+              <strong>Firebase</strong>
+              <span>Realtime location updates, plus Cloud Messaging for push notifications.</span>
+            </div>
+            <div class="arch-box">
+              <strong>Google Maps API</strong>
+              <span>Directions, live location and navigation for both customers and drivers.</span>
+            </div>
+            <div class="arch-box">
+              <strong>OpenAI API + Python AI</strong>
+              <span>Smart driver matching, plus detection of unusual account activity.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <span class="arch-wrap__badge">Secured end-to-end — HTTPS + Role-Based Access Control</span>
+    </div>
+
+    <p class="arch-footnote" data-reveal><span class="mono-tag">GitHub</span> stores and versions every line of code behind this diagram.</p>
+  </section>
+
+  <!-- ============ 03 FLOW ============ -->
+  <section class="section section--flow" id="flow" aria-labelledby="flow-title">
+    <div class="section__head" data-reveal>
+      <p class="eyebrow">03 / Flow</p>
+      <h2 id="flow-title">One delivery, start to finish</h2>
+      <p class="section__intro">Seven steps. Two sides of the marketplace, one continuous system — this is the path every order takes.</p>
+    </div>
+
+    <div class="flow-timeline" id="flowTimeline">
+      <div class="flow-spine" aria-hidden="true"><div class="flow-spine__fill" id="spineFill"></div></div>
+
+      <ol class="flow-steps">
+
+        <li class="flow-step" data-reveal>
+          <span class="flow-step__marker"><span class="flow-step__num">01</span></span>
+          <div class="flow-step__card">
+            <span class="tag tag--actor">Customer</span>
+            <h3>Request</h3>
+            <p>Sign up with a phone number or email, then request a delivery — paying by card, EFT, or mobile wallet.</p>
+            <span class="mono-tag mono-tag--sm">FastAPI backend</span>
+          </div>
+        </li>
+
+        <li class="flow-step" data-reveal>
+          <span class="flow-step__marker"><span class="flow-step__num">02</span></span>
+          <div class="flow-step__card">
+            <span class="tag tag--actor">System · AI</span>
+            <h3>Match</h3>
+            <p>The backend finds an available driver and assigns the job. Smart matching weighs location and workload, not just first-come order.</p>
+            <span class="mono-tag mono-tag--sm">OpenAI API + Python AI services</span>
+          </div>
+        </li>
+
+        <li class="flow-step" data-reveal>
+          <span class="flow-step__marker"><span class="flow-step__num">03</span></span>
+          <div class="flow-step__card">
+            <span class="tag tag--actor">Driver</span>
+            <h3>Navigate</h3>
+            <p>The driver accepts the job and follows in-app turn-by-turn navigation to the pickup point, then on to drop-off.</p>
+            <span class="mono-tag mono-tag--sm">Google Maps API</span>
+          </div>
+        </li>
+
+        <li class="flow-step" data-reveal>
+          <span class="flow-step__marker"><span class="flow-step__num">04</span></span>
+          <div class="flow-step__card">
+            <span class="tag tag--actor">Customer</span>
+            <h3>Track live</h3>
+            <p>From pickup to drop-off, the customer watches the driver's location move on the map in real time — the same live feeling as a ride-hailing app.</p>
+            <span class="mono-tag mono-tag--sm">Firebase realtime</span>
+          </div>
+        </li>
+
+        <li class="flow-step" data-reveal>
+          <span class="flow-step__marker"><span class="flow-step__num">05</span></span>
+          <div class="flow-step__card">
+            <span class="tag tag--actor">Driver</span>
+            <h3>Confirm delivery</h3>
+            <p>The delivery is closed out with proof — a photo, a PIN code, or a signature — instead of a guess.</p>
+            <span class="mono-tag mono-tag--sm">PostgreSQL order record</span>
+          </div>
+        </li>
+
+        <li class="flow-step" data-reveal>
+          <span class="flow-step__marker"><span class="flow-step__num">06</span></span>
+          <div class="flow-step__card">
+            <span class="tag tag--actor">Both sides</span>
+            <h3>Rate</h3>
+            <p>Customer and driver each rate their side of the experience. Those ratings feed straight back into future matching and driver incentives.</p>
+            <span class="mono-tag mono-tag--sm">PostgreSQL + AI services</span>
+          </div>
+        </li>
+
+        <li class="flow-step" data-reveal>
+          <span class="flow-step__marker"><span class="flow-step__num">07</span></span>
+          <div class="flow-step__card">
+            <span class="tag tag--actor">Admin</span>
+            <h3>Oversee</h3>
+            <p>Every order, rating and payout lands on the admin dashboard — full visibility from request to delivery, with reporting on performance and delivery times.</p>
+            <span class="mono-tag mono-tag--sm">Admin panel · HTTPS + RBAC</span>
+          </div>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 04 MODULES ============ -->
+  <section class="section" id="modules" aria-labelledby="modules-title">
+    <div class="section__head" data-reveal>
+      <p class="eyebrow">04 / Modules</p>
+      <h2 id="modules-title">Four apps, one platform</h2>
+      <p class="section__intro">Customer, Driver and Admin ship in Phase 1. Shop / Seller — and anything tied to individual stores — unlocks in Phase 3, once direct integration begins.</p>
+    </div>
+
+    <div class="modules" data-reveal>
+      <div class="modules__tabs" role="tablist" aria-label="Platform modules">
+        <button class="modules__tab is-active" role="tab" id="tab-customer" aria-selected="true" aria-controls="panel-customer" data-target="customer">Customer App</button>
+        <button class="modules__tab" role="tab" id="tab-driver" aria-selected="false" aria-controls="panel-driver" data-target="driver">Driver App</button>
+        <button class="modules__tab" role="tab" id="tab-admin" aria-selected="false" aria-controls="panel-admin" data-target="admin">Admin Panel</button>
+        <button class="modules__tab modules__tab--ghost" role="tab" id="tab-shop" aria-selected="false" aria-controls="panel-shop" data-target="shop">Shop / Seller <span class="tag tag--phase3-sm">Phase 3</span></button>
+      </div>
+
+      <div class="modules__panels">
+
+        <div class="modules__panel is-active" id="panel-customer" role="tabpanel" aria-labelledby="tab-customer">
+          <ul class="feature-list">
+            <li><strong>Onboarding</strong> — sign up with phone or email, verify identity.</li>
+            <li><strong>Shop browsing</strong> <span class="tag tag--phase3-sm">Phase 3</span> — search, categories, filters, personalised recommendations.</li>
+            <li><strong>Product pages</strong> <span class="tag tag--phase3-sm">Phase 3</span> — prices, images, shop rating, reviews.</li>
+            <li><strong>Cart &amp; checkout</strong> — card, EFT, or mobile wallet.</li>
+            <li><strong>Live order tracking</strong> — Uber-style tracking of the driver until delivery.</li>
+            <li><strong>Ratings &amp; reviews</strong> — rate the driver and the experience.</li>
+            <li><strong>Order history &amp; reorder</strong> — past orders, quick re-purchase.</li>
+            <li><strong>Notifications</strong> — order updates, promotions, discounts.</li>
+            <li><strong>Loyalty points</strong> — earn and redeem on purchases and referrals.</li>
+            <li><strong>Profile &amp; settings</strong> — saved addresses, payment methods.</li>
+          </ul>
+        </div>
+
+        <div class="modules__panel" id="panel-driver" role="tabpanel" aria-labelledby="tab-driver" hidden>
+          <ul class="feature-list">
+            <li><strong>Onboarding &amp; verification</strong> — ID, licence, vehicle documents.</li>
+            <li><strong>Job requests</strong> — pickup location, drop-off location, clearly laid out.</li>
+            <li><strong>Navigation</strong> — integrated Google Maps with live directions.</li>
+            <li><strong>Proof of delivery</strong> — photo upload, PIN code, or signature.</li>
+            <li><strong>Earnings dashboard</strong> — per-km earnings plus a 30% monthly bonus calculator.</li>
+            <li><strong>Ratings system</strong> — rate the pickup experience and the customer.</li>
+            <li><strong>Work history</strong> — completed deliveries, total distance, performance score.</li>
+            <li><strong>Incentives</strong> — priority jobs unlocked by high ratings and streaks.</li>
+          </ul>
+        </div>
+
+        <div class="modules__panel" id="panel-admin" role="tabpanel" aria-labelledby="tab-admin" hidden>
+          <ul class="feature-list">
+            <li><strong>Dashboard</strong> — real-time overview of drivers, customers and orders.</li>
+            <li><strong>Order management</strong> — track every delivery end-to-end.</li>
+            <li><strong>Driver management</strong> — approve or reject drivers, track ratings and payments.</li>
+            <li><strong>Shop management</strong> <span class="tag tag--phase3-sm">Phase 3</span> — approve sellers, monitor uploads, compliance.</li>
+            <li><strong>Payments &amp; payouts</strong> — handle escrow, release payments to drivers.</li>
+            <li><strong>Analytics</strong> — revenue, delivery times, customer trends.</li>
+            <li><strong>Ratings engine</strong> — adjust rankings based on the rating system.</li>
+            <li><strong>AI tools</strong> — smart driver matching, fraud detection, predictive ETAs.</li>
+          </ul>
+        </div>
+
+        <div class="modules__panel" id="panel-shop" role="tabpanel" aria-labelledby="tab-shop" hidden>
+          <div class="callout callout--phase3">
+            <span class="callout__label">Phase 3</span>
+            <p>This module activates once direct store integration begins — the client manages this base separately, and it plugs into the core delivery platform once both are ready.</p>
+          </div>
+          <ul class="feature-list">
+            <li><strong>Onboarding &amp; KYC</strong> — register the shop, upload documents and banking details.</li>
+            <li><strong>Product management</strong> — upload products, update stock, prices, descriptions.</li>
+            <li><strong>Order dashboard</strong> — incoming orders, prep status, pickup notifications.</li>
+            <li><strong>Payout dashboard</strong> — track sales, commission, payouts.</li>
+            <li><strong>Ratings &amp; feedback</strong> — see ratings from customers and drivers.</li>
+            <li><strong>Promotions &amp; discounts</strong> — sales, special offers, loyalty rewards.</li>
+            <li><strong>Storefront profile</strong> — logo, bio, featured products, visible to customers.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 DIFFERENCE ============ -->
+  <section class="section" id="difference" aria-labelledby="difference-title">
+    <div class="section__head" data-reveal>
+      <p class="eyebrow">05 / Difference</p>
+      <h2 id="difference-title">What sets it apart</h2>
+    </div>
+
+    <div class="diff-grid" data-reveal>
+      <div class="diff-card">
+        <h3>3-Way rating system <span class="tag tag--phase3-sm">Phase 3</span></h3>
+        <p>Shops ↔ Drivers ↔ Customers. Runs two-way (customer ↔ driver) in Phase 1, and opens to all three once shops are integrated.</p>
+      </div>
+      <div class="diff-card">
+        <h3>Live tracking, kept simple</h3>
+        <p>One clear view of the driver's progress — simple, Uber-like, transparent, with nothing extra to figure out.</p>
+      </div>
+      <div class="diff-card">
+        <h3>Community features <span class="tag tag--phase3-sm">Phase 3</span></h3>
+        <p>Follow shops, flash sales, loyalty points — the layer that turns single deliveries into a habit.</p>
+      </div>
+      <div class="diff-card">
+        <h3>Driver incentives</h3>
+        <p>Per-km earnings, a 30% monthly bonus, and streak-based perks that reward consistency, not just volume.</p>
+      </div>
+      <div class="diff-card">
+        <h3>AI matching</h3>
+        <p>Preferred drivers and smart order grouping — the same OpenAI-powered logic that assigns every job in Step 02.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 ROADMAP ============ -->
+  <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+    <div class="section__head" data-reveal>
+      <p class="eyebrow">06 / Roadmap</p>
+      <h2 id="roadmap-title">Built in phases, on purpose</h2>
+      <p class="section__intro">A stable, well-tested foundation before anything more advanced gets added.</p>
+    </div>
+
+    <div class="roadmap" data-reveal>
+      <div class="roadmap__phase is-active">
+        <span class="roadmap__marker"><span>01</span></span>
+        <h3>Core delivery build</h3>
+        <p>Customer requests, driver fulfilment, live tracking, and basic admin oversight.</p>
+        <span class="tag tag--active-sm">In progress</span>
+      </div>
+      <div class="roadmap__phase">
+        <span class="roadmap__marker"><span>02</span></span>
+        <h3>Refinement &amp; testing</h3>
+        <p>Improving reliability, security, and the overall user experience.</p>
+      </div>
+      <div class="roadmap__phase">
+        <span class="roadmap__marker"><span>03</span></span>
+        <h3>Future expansion</h3>
+        <p>Direct store / shop integration and additional features, once the core platform is stable.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__ring" aria-hidden="true"></div>
+  <p class="footer__mark">FU2H1ON</p>
+  <p class="footer__tagline">Two heads <span class="dot">·</span> one fusion</p>
+  <p class="footer__founders">Bokgabo Mohlala &amp; Tshiamo Mosetlha</p>
+  <div class="footer__meta">
+    <span>System Flow Storyboard · v1</span>
+    <span class="footer__meta-sep" aria-hidden="true">/</span>
+    <span>Source: Fusion Project Overview, June 2026</span>
+  </div>
+  <div class="footer__badge" aria-hidden="true">B×T</div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3M3 8l5-5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
